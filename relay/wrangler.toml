@@ -1,0 +1,17 @@
+name = "supervisor-relay"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "WORKSPACE"
+class_name = "Workspace"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Workspace"]
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   INVITE_TOKEN        required: without it registration is disabled
+#   VAPID_PUBLIC, VAPID_PRIVATE_JWK, VAPID_SUBJECT   optional: Web Push pings
+#   FCM_SERVICE_ACCOUNT optional: service account key (JSON) for FCM pings to the Android app
+# Optional variable: PUSH_HOSTS (comma separated allow-list of push service host suffixes)

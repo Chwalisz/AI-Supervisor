@@ -1,0 +1,15 @@
+{
+  "name": "supervisor-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Relay for supervisor-link: outbound-only rendezvous between a supervised AI machine and a reviewer. Zero runtime dependencies.",
+  "engines": { "node": ">=22.21.0" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "vectors": "node scripts/make-vectors.mjs",
+    "dev": "wrangler dev --local --port 8799",
+    "test:http": "node --test test/relay.http.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.171.0" }
+}

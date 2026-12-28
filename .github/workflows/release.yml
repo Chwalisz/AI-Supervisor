@@ -1,0 +1,17 @@
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  contents: write
+jobs:
+  zips:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run package
+      - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: node scripts/version.mjs notes "${GITHUB_REF_NAME#v}" > dist/RELEASE_NOTES.md
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "AI-Supervisor $GITHUB_REF_NAME" --notes-file dist/RELEASE_NOTES.md
+        env: { GH_TOKEN: "${{ github.token }}" }

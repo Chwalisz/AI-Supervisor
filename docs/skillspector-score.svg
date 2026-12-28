@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" role="img" aria-labelledby="t d">
+  <title id="t">SkillSpector risk score of the AI-Supervisor skill: 0 out of 100, severity LOW, recommendation SAFE</title>
+  <desc id="d">Scale from 0 to 100. 0 to 20 is LOW and SAFE, 21 to 50 MEDIUM and CAUTION, 51 to 80 HIGH and DO NOT INSTALL, 81 to 100 CRITICAL and DO NOT INSTALL. The AI-Supervisor skill scores 0.</desc>
+  <rect width="720" height="230" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2328">AI-Supervisor skill: risk score 0 / 100</text>
+  <text x="24" y="60" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#57606a">SkillSpector 2.14.0, static scan (--no-llm), coverage 100%, 2026-12-28. Lower is better.</text>
+  <rect x="24" y="96" width="132" height="26" fill="#2da44e"/>
+  <rect x="156" y="96" width="198" height="26" fill="#d4a72c"/>
+  <rect x="354" y="96" width="198" height="26" fill="#e16f24"/>
+  <rect x="552" y="96" width="144" height="26" fill="#cf222e"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">
+    <text x="90" y="114">LOW</text><text x="255" y="114">MEDIUM</text><text x="453" y="114">HIGH</text><text x="624" y="114">CRITICAL</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle">
+    <text x="90" y="144">0-20  SAFE</text><text x="255" y="144">21-50  CAUTION</text><text x="453" y="144">51-80  DO NOT INSTALL</text><text x="624" y="144">81-100  DO NOT INSTALL</text>
+  </g>
+  <polygon points="24,92 14,76 34,76" fill="#1f2328"/>
+  <text x="44" y="82" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1f2328">0 = AI-Supervisor: LOW, SAFE</text>
+  <text x="24" y="190" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#57606a">Scale and bands: github.com/NVIDIA/skillspector. A scan result is evidence, not proof of safety. Not endorsed by NVIDIA.</text>
+  <text x="24" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#57606a">Reproduce: skillspector scan skills/ai-supervisor --no-llm --fail-on-findings --fail-on-incomplete --min-coverage 100</text>
+</svg>

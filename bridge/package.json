@@ -1,0 +1,10 @@
+{
+  "name": "supervisor-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bridge for supervisor-link: the only component with network access and signing keys on the supervised machine. Zero runtime dependencies.",
+  "bin": { "supervisor-bridge": "bin/supervisor-bridge.mjs" },
+  "engines": { "node": ">=22.21.0" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+}

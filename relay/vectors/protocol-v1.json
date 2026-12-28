@@ -1,0 +1,237 @@
+{
+  "protocol": "supervisor-link/v1",
+  "warning": "Test-only keys. Signatures are non-deterministic: implementations must verify them, not reproduce them.",
+  "canon_rules": [
+    "Object keys sorted by UTF-16 code units, no whitespace.",
+    "Strings as ECMAScript JSON.stringify: escape quote and backslash, \\b \\t \\n \\f \\r, other control chars below 0x20 as lowercase \\u00xx, lone surrogates as lowercase \\udxxx. Do NOT escape U+007F, U+2028, U+2029 or non-ASCII.",
+    "Numbers: safe integers only, printed in decimal. No floats, no null.",
+    "Wire texts must equal their own canonical form (this rejects duplicate keys and alternative encodings)."
+  ],
+  "ws": "6cbFl0eDeH0NOsLdPC8PCg",
+  "keys": {
+    "device": {
+      "public_jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0",
+        "y": "LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI"
+      },
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0"
+    },
+    "reviewer": {
+      "public_jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "zEopjDcEaYr0nRMXq2RdnMArbeTXp2c_gEgGsajlnxU",
+        "y": "MKKz6sj1HrS-X8UmUTQ4DphRM0wWk-XOwqmxtHANNIA"
+      },
+      "kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E"
+    }
+  },
+  "verify_at": 1765001000,
+  "canon": [
+    {
+      "input_json": "{\"b\":1,\"a\":{\"z\":true,\"y\":[3,2,1],\"x\":\"s\"}}",
+      "canonical": "{\"a\":{\"x\":\"s\",\"y\":[3,2,1],\"z\":true},\"b\":1}"
+    },
+    {
+      "input_json": "{\"s\":\"\\u00e9\\u00DF \\/ slash\"}",
+      "canonical": "{\"s\":\"éß / slash\"}"
+    },
+    {
+      "input_json": "{\"emoji\":\"\\ud83d\\ude00\",\"cjk\":\"漢字\"}",
+      "canonical": "{\"cjk\":\"漢字\",\"emoji\":\"😀\"}"
+    },
+    {
+      "input_json": "{\"ctl\":\"a\\u0001b\\u001fc\\bd\\fe\\nf\\rg\\th\",\"q\":\"\\\"quoted\\\" \\\\ back\"}",
+      "canonical": "{\"ctl\":\"a\\u0001b\\u001fc\\bd\\fe\\nf\\rg\\th\",\"q\":\"\\\"quoted\\\" \\\\ back\"}"
+    },
+    {
+      "input_json": "{\"sep\":\"\\u2028\\u2029\",\"del\":\"\\u007f\"}",
+      "canonical": "{\"del\":\"\",\"sep\":\"  \"}"
+    },
+    {
+      "input_json": "{\"lone\":\"\\ud800 x\"}",
+      "canonical": "{\"lone\":\"\\ud800 x\"}"
+    },
+    {
+      "input_json": "{\"empty_obj\":{},\"empty_arr\":[],\"nums\":[0,-5,9007199254740991]}",
+      "canonical": "{\"empty_arr\":[],\"empty_obj\":{},\"nums\":[0,-5,9007199254740991]}"
+    },
+    {
+      "input_json": "{\"B\":1,\"a\":2,\"_\":3,\"é\":4,\"Z\":5}",
+      "canonical": "{\"B\":1,\"Z\":5,\"_\":3,\"a\":2,\"é\":4}"
+    }
+  ],
+  "thumbprints": [
+    {
+      "jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0",
+        "y": "LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI"
+      },
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0"
+    },
+    {
+      "jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "zEopjDcEaYr0nRMXq2RdnMArbeTXp2c_gEgGsajlnxU",
+        "y": "MKKz6sj1HrS-X8UmUTQ4DphRM0wWk-XOwqmxtHANNIA"
+      },
+      "kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E"
+    }
+  ],
+  "envelopes": [
+    {
+      "name": "valid device review request",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":5,\"sig\":\"t6rKLYLu4qRz1_Kpp8S6ePmQp7T9df-3YsdwsmpflqCJbuZN4E5ej1l4Unr8U9uc9gxX9OQzgo36werOFBh8Rw\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": true,
+      "expected_error": null,
+      "verify_at": 1765001000
+    },
+    {
+      "name": "valid reviewer decision",
+      "signer_kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E",
+      "text": "{\"body\":{\"attempt\":1,\"comment\":\"Use the design system\",\"context_item\":{\"text\":\"Use the existing Button component.\",\"type\":\"text\"},\"decision\":\"MODIFY\",\"reviewed\":{\"artifacts_sha256\":[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"],\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"run_id\":\"run-1\",\"task_id\":\"T-1\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E\",\"kind\":\"task.decision\",\"seq\":9,\"sig\":\"t0GgXgmPwEfGlZoGE7q6PbyID3d00fgzpTMZA_y5G2ewy9FLg-0I2JShRKWmS6Cb12M5-KCSoFw3hW4J3NTuYg\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": true,
+      "expected_error": null,
+      "verify_at": 1765001000
+    },
+    {
+      "name": "valid key delegation by the reviewer key",
+      "signer_kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E",
+      "text": "{\"body\":{\"jwk\":{\"crv\":\"P-256\",\"kty\":\"EC\",\"x\":\"06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0\",\"y\":\"LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI\"},\"label\":\"phone read key\",\"scope\":\"read\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E\",\"kind\":\"key.delegate\",\"seq\":10,\"sig\":\"4e5wlMRVEmwE5oDQl-E4SIvtfdNd-VX9rj0veeYkdJJh0EW1CZDrst3yOrjWkR8sbiN2Tqg-PCeZIU9sk41qPg\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": true,
+      "expected_error": null,
+      "verify_at": 1765001000
+    },
+    {
+      "name": "delegation with a scope outside the schema",
+      "signer_kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E",
+      "text": "{\"body\":{\"jwk\":{\"crv\":\"P-256\",\"kty\":\"EC\",\"x\":\"06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0\",\"y\":\"LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI\"},\"label\":\"x\",\"scope\":\"write\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E\",\"kind\":\"key.delegate\",\"seq\":11,\"sig\":\"A7eyGMffFcfxorzXPZx_mB5sFvfhNL9_LxN0P80UUaWj4T4BKkt08g_xEfwdn63Mw4lkIZL9tPtzEb7us_dFMA\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "bad_field",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "tampered body (attempt 1 to 2)",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":2,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":5,\"sig\":\"t6rKLYLu4qRz1_Kpp8S6ePmQp7T9df-3YsdwsmpflqCJbuZN4E5ej1l4Unr8U9uc9gxX9OQzgo36werOFBh8Rw\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "bad_signature",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "decision flipped to ACCEPT",
+      "signer_kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E",
+      "text": "{\"body\":{\"attempt\":1,\"comment\":\"Use the design system\",\"context_item\":{\"text\":\"Use the existing Button component.\",\"type\":\"text\"},\"decision\":\"ACCEPT\",\"reviewed\":{\"artifacts_sha256\":[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"],\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"run_id\":\"run-1\",\"task_id\":\"T-1\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E\",\"kind\":\"task.decision\",\"seq\":9,\"sig\":\"t0GgXgmPwEfGlZoGE7q6PbyID3d00fgzpTMZA_y5G2ewy9FLg-0I2JShRKWmS6Cb12M5-KCSoFw3hW4J3NTuYg\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "bad_signature",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "whitespace added",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{ \"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":5,\"sig\":\"t6rKLYLu4qRz1_Kpp8S6ePmQp7T9df-3YsdwsmpflqCJbuZN4E5ej1l4Unr8U9uc9gxX9OQzgo36werOFBh8Rw\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "not_canonical",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "duplicate key",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":5,\"sig\":\"t6rKLYLu4qRz1_Kpp8S6ePmQp7T9df-3YsdwsmpflqCJbuZN4E5ej1l4Unr8U9uc9gxX9OQzgo36werOFBh8Rw\",\"v\":1,\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "not_canonical",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "unknown body field",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"extra\":\"x\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":6,\"sig\":\"lfTaowoTEKkeIqp1Ah7IUgx-4D-dykPvNOfv3g7TSn2HPigeZlCNNIbzGJfX934gMOemwGClCEYHC4dz5paGNg\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "unknown_field",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "signed by reviewer key but claims device kid",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":7,\"sig\":\"Zlh6EYeWp5bTrJRRXMbQa8dWOg-Tsjg9xq9VhmyZRsvikSzCuKMMxIl73KOdV3nEZT4zwNx58a-lfKKRkiL1jQ\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "bad_signature",
+      "verify_at": 1765001000
+    },
+    {
+      "name": "valid but expired at verification time",
+      "signer_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "text": "{\"body\":{\"agent\":{\"kind\":\"claude-code\",\"name\":\"claude-code\",\"version\":\"2.0\"},\"artifacts\":[{\"name\":\"diff.patch\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"size\":1200}],\"attempt\":1,\"chain_id\":\"C1\",\"context_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"mode\":\"SEQUENTIAL\",\"position\":1,\"run_id\":\"run-1\",\"summary\":\"Zażółć gęślą jaźń 😀\",\"task_id\":\"T-1\",\"tests\":{\"duration_s\":31,\"failed\":0,\"passed\":12,\"skipped\":1},\"title\":\"Add login form\"},\"exp\":1765003600,\"iat\":1765000000,\"kid\":\"vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0\",\"kind\":\"task.review_requested\",\"seq\":5,\"sig\":\"t6rKLYLu4qRz1_Kpp8S6ePmQp7T9df-3YsdwsmpflqCJbuZN4E5ej1l4Unr8U9uc9gxX9OQzgo36werOFBh8Rw\",\"v\":1,\"ws\":\"6cbFl0eDeH0NOsLdPC8PCg\"}",
+      "valid": false,
+      "expected_error": "expired",
+      "verify_at": 1765007200
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path_query": "/v1/6cbFl0eDeH0NOsLdPC8PCg/poll?cursor=0&wait=0&limit=50",
+      "ts": 1765000000,
+      "body": "",
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "sig": "pfTwvZFNeEnQX8UG7ORR83OyrtBYK9qc_4QBOY73obdgr43_KzGtRP81cyGonJ30KveGcMoN_BQ9kX54VY6wog",
+      "valid": true
+    },
+    {
+      "method": "POST",
+      "path_query": "/v1/6cbFl0eDeH0NOsLdPC8PCg/push",
+      "ts": 1765000000,
+      "body": "{\"type\":\"fcm\",\"token\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E",
+      "sig": "Zo5DvybIjX4AAFT6T_yjzgtl4irFX1eIzf8jXjmCPdAh1RWbOkROA3gKRn27-rX9fyTruPSOsILyLgDPrNGahg",
+      "valid": true
+    },
+    {
+      "method": "GET",
+      "path_query": "/v1/6cbFl0eDeH0NOsLdPC8PCg/poll?cursor=1&wait=0&limit=50",
+      "ts": 1765000000,
+      "body": "",
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "sig": "pfTwvZFNeEnQX8UG7ORR83OyrtBYK9qc_4QBOY73obdgr43_KzGtRP81cyGonJ30KveGcMoN_BQ9kX54VY6wog",
+      "valid": false
+    },
+    {
+      "method": "GET",
+      "path_query": "/v1/6cbFl0eDeH0NOsLdPC8PCg/poll?cursor=0&wait=0&limit=50",
+      "ts": 1765000001,
+      "body": "",
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "sig": "pfTwvZFNeEnQX8UG7ORR83OyrtBYK9qc_4QBOY73obdgr43_KzGtRP81cyGonJ30KveGcMoN_BQ9kX54VY6wog",
+      "valid": false
+    }
+  ],
+  "ws_hello": [
+    {
+      "challenge": "Y2hhbGxlbmdlLWV4YW1wbGU",
+      "ts": 1765000000,
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "sig": "8ABNl2xz8-xuHqruvGUeANvstIHEa4hp04X_SXNc0eoa2lse0B_LsDEyRoZ_VOeqCq-PV_-zzhZYnk8Ztg-_Eg",
+      "valid": true
+    },
+    {
+      "challenge": "Y2hhbGxlbmdlLWV4YW1wbGUx",
+      "ts": 1765000000,
+      "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+      "sig": "8ABNl2xz8-xuHqruvGUeANvstIHEa4hp04X_SXNc0eoa2lse0B_LsDEyRoZ_VOeqCq-PV_-zzhZYnk8Ztg-_Eg",
+      "valid": false
+    }
+  ],
+  "pairing": {
+    "code": "ABCD2345",
+    "code_hash": "abc21e66f85fc0ac343757e4b358d3e691da2261ba9001261ebc8c875b57acc2",
+    "sas": "899012",
+    "device_kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0",
+    "reviewer_kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E"
+  }
+}

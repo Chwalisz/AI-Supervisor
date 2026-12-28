@@ -1,0 +1,43 @@
+{
+  "device": {
+    "private_jwk": {
+      "key_ops": [
+        "sign"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0",
+      "y": "LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI",
+      "crv": "P-256",
+      "d": "WxCzdXQ9yb5X_OKucrxTWUcpfrdZ7SexjFveVSR3Ezc"
+    },
+    "public_jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "06Dn1dJ9BFrb6eyOtUBWGR2tiFAKtsrLUKNJYS39Mp0",
+      "y": "LwCgPou83u4epjgH6TlkNznhbAwPsGY--qai4596VzI"
+    },
+    "kid": "vyeCyaLxwbhjv6tXE1Q2KCHekYJkijid0AVY8ank6U0"
+  },
+  "reviewer": {
+    "private_jwk": {
+      "key_ops": [
+        "sign"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "zEopjDcEaYr0nRMXq2RdnMArbeTXp2c_gEgGsajlnxU",
+      "y": "MKKz6sj1HrS-X8UmUTQ4DphRM0wWk-XOwqmxtHANNIA",
+      "crv": "P-256",
+      "d": "xRDzKsfoGuj6K8qaxtOrpp8IQiB9krXkdHNdY4YfEXs"
+    },
+    "public_jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "zEopjDcEaYr0nRMXq2RdnMArbeTXp2c_gEgGsajlnxU",
+      "y": "MKKz6sj1HrS-X8UmUTQ4DphRM0wWk-XOwqmxtHANNIA"
+    },
+    "kid": "qKbmnIxs0A8rgX84KrpI7hhLIYmpLflcf507QTZWI6E"
+  },
+  "ws": "6cbFl0eDeH0NOsLdPC8PCg"
+}

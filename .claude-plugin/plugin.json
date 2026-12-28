@@ -1,0 +1,18 @@
+{
+  "name": "ai-supervisor",
+  "version": "0.1.0",
+  "description": "Human oversight for AI agents: report finished tasks to a reviewer and wait for a signed accept, reject or modify decision.",
+  "author": {
+    "name": "Chwalisz"
+  },
+  "homepage": "https://github.com/Chwalisz/AI-Supervisor",
+  "repository": "https://github.com/Chwalisz/AI-Supervisor",
+  "keywords": [
+    "supervision",
+    "human-in-the-loop",
+    "review",
+    "approval",
+    "agent-skills"
+  ],
+  "license": "Apache-2.0"
+}

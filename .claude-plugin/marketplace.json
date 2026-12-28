@@ -1,0 +1,13 @@
+{
+  "name": "ai-supervisor",
+  "owner": { "name": "Chwalisz" },
+  "metadata": { "description": "AI-Supervisor: human review of AI work from your phone." },
+  "plugins": [
+    {
+      "name": "ai-supervisor",
+      "source": "./",
+      "description": "Report finished tasks to a human reviewer and wait for a signed accept, reject or modify decision.",
+      "version": "0.1.0"
+    }
+  ]
+}

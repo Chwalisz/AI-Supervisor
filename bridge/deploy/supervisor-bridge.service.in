@@ -1,0 +1,45 @@
+[Unit]
+Description=supervisor-link bridge (@NAME@)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=supervisor
+Group=supervisor-agents
+UMask=0027
+ExecStart=@NODE@ --use-env-proxy --use-system-ca @OPT@/bridge/bin/supervisor-bridge.mjs run --config @CONFIG@
+# Optional proxy settings (HTTPS_PROXY, HTTP_PROXY, NO_PROXY) live in this file, not in the unit.
+EnvironmentFile=-@ETC@/proxy.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Hardening. MemoryDenyWriteExecute stays off because the JavaScript engine needs executable memory.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=@VAR@
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

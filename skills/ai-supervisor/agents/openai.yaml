@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI-Supervisor"
+  short_description: "Send finished work to a human reviewer and wait for a signed decision"
+  default_prompt: "Report the finished task to the reviewer with $ai-supervisor and wait for the decision."
+policy:
+  allow_implicit_invocation: true

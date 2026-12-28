@@ -1,0 +1,18 @@
+{
+  "name": "ai-supervisor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-Supervisor: human oversight for AI agents (skill, bridge, relay).",
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "scripts": {
+    "validate": "node scripts/package-skill.mjs",
+    "package": "node scripts/package-skill.mjs",
+    "test": "node --test \"test/*.test.mjs\" && npm --prefix relay test && npm --prefix bridge test",
+    "bump": "node scripts/version.mjs bump",
+    "version:check": "node scripts/version.mjs check"
+  },
+  "license": "Apache-2.0"
+}

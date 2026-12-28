@@ -1,0 +1,1 @@
+Human oversight for AI agents: a skill that sends finished tasks to a reviewer's phone and waits for a signed accept, reject or modify decision. Works behind firewalls. Scanned with NVIDIA SkillSpector: 0/100, SAFE. For Claude Code, Codex, Antigravity, Copilot, Cursor, ChatGPT, Perplexity. Apache 2.0.

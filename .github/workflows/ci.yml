@@ -1,0 +1,21 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run package
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install skillspector
+      - run: skillspector scan skills/ai-supervisor --no-llm --fail-on-findings --fail-on-incomplete --min-coverage 100
+      - uses: actions/upload-artifact@v4
+        with: { name: skill-archives, path: dist/*.zip }
